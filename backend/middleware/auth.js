@@ -77,13 +77,13 @@ export function allowRoles(...roles) {
   return (req, res, next) => {
     if (!req.user) return next(httpError(401, 'Authentication required'));
     if (!roles.includes(req.user.role)) {
-      recordAudit({
+      void recordAudit({
         req,
         action: 'rbac.denied',
         resource: req.baseUrl || req.path,
         status: 'denied',
         details: `Role ${req.user.role} attempted access requiring ${roles.join(',')}`
-      });
+      }).catch(() => {});
       return next(httpError(403, 'You are not allowed to perform this action'));
     }
     if (req.user.role === 'doctor' && !req.user.approved) {

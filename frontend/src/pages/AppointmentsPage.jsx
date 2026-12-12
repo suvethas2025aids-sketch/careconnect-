@@ -88,7 +88,7 @@ export default function AppointmentsPage() {
               {canAdminEdit && <button disabled={busy === item._id} onClick={() => update(item._id, { status: 'Cancelled' })} className="btn-secondary px-3 py-2 text-xs">Cancel booking</button>}
             </div>
           </div>
-          {reschedule === item._id && <form onSubmit={event => { event.preventDefault(); update(item._id, { date: newDate, time: newTime }); }} className="mt-5 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-[1fr_1fr_auto]">
+          {reschedule === item._id && <form onSubmit={event => { event.preventDefault(); void update(item._id, { date: newDate, time: newTime }); }} className="mt-5 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-[1fr_1fr_auto]">
             <label><span className="label">New date</span><input type="date" min={new Date().toISOString().slice(0, 10)} className="field" required value={newDate} onChange={event => setNewDate(event.target.value)} /></label>
             <label><span className="label">New time</span><input type="time" className="field" required value={newTime} onChange={event => setNewTime(event.target.value)} /></label>
             <button type="submit" disabled={busy === item._id} className="btn-primary self-end">{busy === item._id ? 'Saving…' : 'Request new time'}</button>
