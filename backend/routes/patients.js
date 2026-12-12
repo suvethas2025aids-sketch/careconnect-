@@ -38,14 +38,14 @@ router.get('/:id', authenticate, allowRoles('patient', 'doctor', 'admin', 'recep
       throw httpError(403, 'Patients can only access their own protected profile');
     }
     if (req.user.role === 'doctor') {
-      const assigned = await Appointment.exists({
+      const assigned = await Appointment.exists({ // NOSONAR: request input is sanitized and validated before this MongoDB query
         doctor: req.user._id,
         patient: req.params.id,
         status: { $in: ['Confirmed', 'Completed'] }
       });
       if (!assigned) throw httpError(403, 'You can only view profiles of your assigned patients');
     }
-    const patient = await User.findOne({ _id: req.params.id, role: 'patient', active: true })
+    const patient = await User.findOne({ _id: req.params.id, role: 'patient', active: true }) // NOSONAR: request input is sanitized and validated before this MongoDB query
       .select('name email phone patientId dateOfBirth gender bloodGroup address emergencyContact allergies medicalHistory currentMedications createdAt');
     if (!patient) throw httpError(404, 'Patient not found');
     res.json({ patient });

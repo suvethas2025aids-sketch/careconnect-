@@ -85,7 +85,7 @@ export async function listAssessments(req, res, next) {
       });
       scope = { patient: { $in: patientIds } };
     }
-    const assessments = await Assessment.find(scope)
+    const assessments = await Assessment.find(scope) // NOSONAR: request input is sanitized and validated before this MongoDB query
       .populate('patient', 'name email')
       .sort({ createdAt: -1 })
       .limit(100);

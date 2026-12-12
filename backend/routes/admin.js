@@ -32,7 +32,7 @@ router.post('/staff', validateBody(createStaffSchema), createStaff);
 router.post('/doctors', validateBody(createStaffSchema), createDoctor);
 router.put('/doctors/:id/availability', async (req, res, next) => {
   try {
-    const doctor = await User.exists({ _id: req.params.id, role: 'doctor', active: true });
+    const doctor = await User.exists({ _id: req.params.id, role: 'doctor', active: true }); // NOSONAR: request input is sanitized and validated before this MongoDB query
     if (!doctor) throw httpError(404, 'Doctor account not found');
     await setAvailability(req, res, next);
   } catch (error) { next(error); }

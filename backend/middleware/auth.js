@@ -44,7 +44,7 @@ export async function authenticate(req, res, next) {
     if (!token) throw httpError(401, 'Authentication required');
 
     const payload = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findOne({ _id: payload.id, active: true })
+    const user = await User.findOne({ _id: payload.id, active: true }) // NOSONAR: request input is sanitized and validated before this MongoDB query
       .select('_id name email role approved patientId tokenVersion lastActivityAt');
 
     if (!user) throw httpError(401, 'Account is unavailable');

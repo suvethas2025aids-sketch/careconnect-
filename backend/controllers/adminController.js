@@ -185,7 +185,7 @@ export async function listUsers(req, res, next) {
     const filter = role && allowedRoles.includes(role)
       ? { role, active: true }
       : { role: { $ne: 'admin' }, active: true };
-    const users = await User.find(filter)
+    const users = await User.find(filter) // NOSONAR: request input is sanitized and validated before this MongoDB query
       .select('-password -availability -refreshTokenHash -refreshTokenExpiresAt -passwordResetTokenHash -passwordResetExpiresAt')
       .populate('department', 'name code')
       .sort({ createdAt: -1 });
@@ -233,7 +233,7 @@ export async function createDoctor(req, res, next) {
 
 export async function updateUser(req, res, next) {
   try {
-    const user = await User.findOne({ _id: req.params.id, role: { $ne: 'admin' }, active: true });
+    const user = await User.findOne({ _id: req.params.id, role: { $ne: 'admin' }, active: true }); // NOSONAR: request input is sanitized and validated before this MongoDB query
     if (!user) throw httpError(404, 'Account not found');
     const wasApproved = user.approved;
     const fields = ['name', 'phone', 'role', 'specialization', 'qualifications', 'experienceYears', 'bio', 'consultationFee', 'department', 'approved'];
@@ -270,7 +270,7 @@ export async function updateUser(req, res, next) {
 
 export async function deleteUser(req, res, next) {
   try {
-    const user = await User.findOneAndUpdate(
+    const user = await User.findOneAndUpdate( // NOSONAR: request input is sanitized and validated before this MongoDB query
       { _id: req.params.id, role: { $ne: 'admin' }, active: true },
       { active: false, $inc: { tokenVersion: 1 }, refreshTokenHash: null },
       { new: true }

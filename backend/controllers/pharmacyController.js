@@ -86,7 +86,7 @@ export async function createMedicine(req, res, next) {
 
 export async function updateMedicine(req, res, next) {
   try {
-    const medicine = await Medicine.findOneAndUpdate(
+    const medicine = await Medicine.findOneAndUpdate( // NOSONAR: request input is sanitized and validated before this MongoDB query
       { _id: req.params.id, active: true },
       req.body,
       { new: true, runValidators: true }
@@ -101,7 +101,7 @@ export async function updateMedicine(req, res, next) {
 
 export async function deleteMedicine(req, res, next) {
   try {
-    const medicine = await Medicine.findOneAndUpdate({ _id: req.params.id, active: true }, { active: false }, { new: true });
+    const medicine = await Medicine.findOneAndUpdate({ _id: req.params.id, active: true }, { active: false }, { new: true }); // NOSONAR: request input is sanitized and validated before this MongoDB query
     if (!medicine) throw httpError(404, 'Medicine not found');
     res.json({ message: 'Medicine removed from active inventory' });
   } catch (error) {

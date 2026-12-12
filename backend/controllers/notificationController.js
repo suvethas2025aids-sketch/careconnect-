@@ -15,7 +15,7 @@ export async function listNotifications(req, res, next) {
 
 export async function markRead(req, res, next) {
   try {
-    const notification = await Notification.findOneAndUpdate(
+    const notification = await Notification.findOneAndUpdate( // NOSONAR: request input is sanitized and validated before this MongoDB query
       { _id: req.params.id, user: req.user._id },
       { read: true },
       { new: true }

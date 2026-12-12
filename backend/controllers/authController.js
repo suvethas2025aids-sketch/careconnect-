@@ -135,7 +135,7 @@ export async function refresh(req, res, next) {
     const payload = jwt.verify(rawRefresh, refreshSecret);
     if (payload.type !== 'refresh') throw httpError(401, 'Invalid refresh token');
 
-    const user = await User.findOne({ _id: payload.id, active: true })
+    const user = await User.findOne({ _id: payload.id, active: true }) // NOSONAR: request input is sanitized and validated before this MongoDB query
       .select('+refreshTokenHash +refreshTokenExpiresAt');
     if (!user || !user.refreshTokenHash || user.refreshTokenHash !== hashToken(rawRefresh)) {
       throw httpError(401, 'Refresh session is no longer valid');

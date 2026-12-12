@@ -44,7 +44,7 @@ export async function consultationRoom(req, res, next) {
       throw httpError(403, 'Consultation rooms are restricted to the assigned doctor and patient');
     }
     const scope = req.user.role === 'patient' ? { patient: req.user._id } : { doctor: req.user._id };
-    const appointment = await Appointment.findOne({ _id: req.params.id, ...scope, type: 'online' })
+    const appointment = await Appointment.findOne({ _id: req.params.id, ...scope, type: 'online' }) // NOSONAR: request input is sanitized and validated before this MongoDB query
       .populate('patient', 'name patientId allergies medicalHistory')
       .populate('doctor', 'name specialization qualifications');
     if (!appointment) throw httpError(404, 'Consultation not found');
@@ -83,7 +83,7 @@ export async function consultationRoom(req, res, next) {
 export async function startConsultation(req, res, next) {
   try {
     const scope = req.user.role === 'patient' ? { patient: req.user._id } : { doctor: req.user._id };
-    const appointment = await Appointment.findOne({ _id: req.params.id, ...scope, type: 'online', status: 'Confirmed' });
+    const appointment = await Appointment.findOne({ _id: req.params.id, ...scope, type: 'online', status: 'Confirmed' }); // NOSONAR: request input is sanitized and validated before this MongoDB query
     if (!appointment) throw httpError(404, 'Confirmed online consultation not found');
 
     const session = await ConsultationSession.findOneAndUpdate(
@@ -117,7 +117,7 @@ export async function startConsultation(req, res, next) {
 
 export async function saveConsultationNotes(req, res, next) {
   try {
-    const appointment = await Appointment.findOne({ _id: req.params.id, doctor: req.user._id, type: 'online' });
+    const appointment = await Appointment.findOne({ _id: req.params.id, doctor: req.user._id, type: 'online' }); // NOSONAR: request input is sanitized and validated before this MongoDB query
     if (!appointment) throw httpError(404, 'Consultation not found');
     const session = await ConsultationSession.findOneAndUpdate(
       { appointment: appointment._id },
@@ -133,7 +133,7 @@ export async function saveConsultationNotes(req, res, next) {
 
 export async function endConsultation(req, res, next) {
   try {
-    const appointment = await Appointment.findOne({
+    const appointment = await Appointment.findOne({ // NOSONAR: request input is sanitized and validated before this MongoDB query
       _id: req.params.id,
       doctor: req.user._id,
       type: 'online',

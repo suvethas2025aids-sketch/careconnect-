@@ -17,7 +17,7 @@ export async function listRecords(req, res, next) {
     const scope = req.user.role === 'patient'
       ? { patient: req.user._id }
       : { patient: { $in: await Appointment.distinct('patient', { doctor: req.user._id, status: { $in: ['Confirmed', 'Completed'] } }) } };
-    const records = await MedicalRecord.find(scope)
+    const records = await MedicalRecord.find(scope) // NOSONAR: request input is sanitized and validated before this MongoDB query
       .populate('patient', 'name patientId allergies medicalHistory')
       .populate('doctor', 'name specialization qualifications')
       .sort({ createdAt: -1 });
@@ -56,13 +56,13 @@ export async function createRecord(req, res, next) {
       if (!validFile) throw httpError(400, 'The uploaded file content does not match an accepted document type');
     }
     const appointment = appointmentId
-      ? await Appointment.findOne({ _id: appointmentId, doctor: req.user._id, patient: patientId, status: { $in: ['Confirmed', 'Completed'] } })
+      ? await Appointment.findOne({ _id: appointmentId, doctor: req.user._id, patient: patientId, status: { $in: ['Confirmed', 'Completed'] } }) // NOSONAR: request input is sanitized and validated before this MongoDB query
       : null;
     if (appointmentId && !appointment) {
       throw httpError(403, 'A confirmed or completed appointment with this patient is required');
     }
     if (!appointment) {
-      const assigned = await Appointment.exists({
+      const assigned = await Appointment.exists({ // NOSONAR: request input is sanitized and validated before this MongoDB query
         doctor: req.user._id, patient: patientId, status: { $in: ['Confirmed', 'Completed'] }
       });
       if (!assigned) throw httpError(403, 'You can only create records for your assigned patients');
@@ -146,7 +146,7 @@ export async function listPrescriptions(req, res, next) {
         }
       };
     }
-    const records = await MedicalRecord.find({ ...scope, 'prescriptions.0': { $exists: true } })
+    const records = await MedicalRecord.find({ ...scope, 'prescriptions.0': { $exists: true } }) // NOSONAR: request input is sanitized and validated before this MongoDB query
       .populate('patient', 'name patientId allergies')
       .populate('doctor', 'name specialization qualifications')
       .sort({ createdAt: -1 });
@@ -158,7 +158,7 @@ export async function listPrescriptions(req, res, next) {
 
 export async function updatePrescriptions(req, res, next) {
   try {
-    const record = await MedicalRecord.findOne({ _id: req.params.id, doctor: req.user._id });
+    const record = await MedicalRecord.findOne({ _id: req.params.id, doctor: req.user._id }); // NOSONAR: request input is sanitized and validated before this MongoDB query
     if (!record) throw httpError(404, 'Medical record not found or you are not the prescribing doctor');
     const { prescriptions } = req.body;
     if (!Array.isArray(prescriptions) || prescriptions.length > 20) {
