@@ -1,44 +1,56 @@
-# CareConnect
+# CareConnect — Hospital Management & Telemedicine System (MERN)
 
-CareConnect is a MERN hospital-management and telemedicine starter with role-based access for administrators, doctors, and patients.
+CareConnect is a full-stack MERN (MongoDB Atlas, Express.js, React.js, Node.js) hospital management and telemedicine platform with 6-role RBAC, WebRTC video consultations, Socket.io real-time notifications and chat, EMR, prescriptions with PDF export, pharmacy inventory, laboratory workflow, billing with sandbox checkout, hospital analytics, 16 daily evening assessments, and a tenant-isolated AI patient assistant.
 
-## Requirements
+## Technology Stack
 
-- Node.js 20.19 or newer
-- MongoDB
+- **Frontend:** React 18, Vite, Tailwind CSS, React Router DOM, Axios (`withCredentials`), Socket.io Client, WebRTC
+- **Backend:** Node.js, Express.js, Socket.io, Mongoose, Zod, bcryptjs (12 rounds), JWT + HttpOnly cookies, PDFKit
+- **Database:** MongoDB Atlas
+- **Security:** Helmet, strict CORS allowlist, `express-rate-limit`, recursive NoSQL/XSS sanitization, magic-byte upload checks, audit logging
+- **Testing & CI/CD:** Jest + Supertest, `node --test`, GitHub Actions, Vercel (`frontend/vercel.json`), Render (`render.yaml`)
 
-## Configuration
+## Roles
 
-Copy `backend/.env.example` to `backend/.env` and set `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_URL`. Copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL` if the API is not at `http://localhost:5000/api`.
+1. `admin` — Hospital analytics, user/staff management, doctor verification, departments, audit logs, system settings, refunds
+2. `doctor` — Schedule & availability, appointments, WebRTC consultations, clinical EMR & PDF prescriptions, lab orders
+3. `patient` — Unique patient ID, medical profile, doctor directory, booking/rescheduling, WebRTC consultations, EMR/Rx/Lab viewing, sandbox billing, wellness & 16 daily assessments, AI assistant
+4. `receptionist` — Appointment management, patient check-ins, invoice generation & billing desk
+5. `pharmacist` — Medicine inventory, low-stock & expiry alerts, prescription dispensing
+6. `lab_staff` — Sample collection, test processing, findings entry & PDF/image lab report uploads
 
-The first administrator is provisioned at server startup when both optional `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set. Public sign-up is limited to patient and doctor accounts; newly registered doctors require a specialization and administrator approval before appearing in the directory.
-
-Only in-app notifications are implemented; the email/SMS variables are reserved for a future provider adapter. Without a supported video provider adapter and credentials, consultation rooms provide appointment details and a clear live-video-unavailable status.
-
-## Run locally
+## Local Setup
 
 ```sh
 cd backend
+cp .env.example .env
 npm install
 npm run dev
 ```
 
-In another terminal:
+In a second terminal:
 
 ```sh
 cd frontend
+cp .env.example .env
 npm install
 npm run dev
 ```
 
-## Main capabilities
+## Verification Commands
 
-- JWT sign-in, patient/doctor registration, profile updates, and administrator-managed accounts.
-- Doctor directory and availability management.
-- Appointment booking with a unique database-backed reservation per doctor/date/time.
-- Appointment status updates, rescheduling, and cancellation.
-- Private medical records and prescriptions with role-checked access.
-- In-app appointment, status, prescription, and next-day appointment reminders.
-- Appointment-based consultation access with an explicit live-video-unavailable placeholder until a provider is integrated.
+```sh
+# Backend Jest + Supertest integration & security tests
+cd backend && npm test
 
-All medical-record access is authenticated and scoped to the owning patient and assigned doctor. Do not deploy without HTTPS, backups, operational monitoring, and a production-grade video integration appropriate to your privacy obligations.
+# Backend Node unit tests
+cd backend && npm run test:node
+
+# Frontend production build
+cd frontend && npm run build
+```
+
+## Deployment
+
+- **Frontend (Vercel):** Root directory `frontend`, includes `vercel.json` for SPA routing and security headers. Set `VITE_API_URL` to your Render HTTPS API URL (`/api`).
+- **Backend (Render):** Root directory `backend`, uses `render.yaml` with `/api/health` readiness check. Set `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, and `CLIENT_URL` to your exact HTTPS Vercel origin.

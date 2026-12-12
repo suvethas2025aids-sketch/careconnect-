@@ -51,7 +51,7 @@ export default function AppointmentsPage() {
 
   const heading = user.role === 'patient' ? 'Your appointments' : user.role === 'doctor' ? 'Appointment schedule' : 'Appointment management';
   return <div>
-    <PageHeader eyebrow="Care schedule" title={heading} description={user.role === 'patient' ? 'Track appointment requests, manage upcoming visits, and view your care history.' : 'Review appointment requests and keep your care schedule up to date.'} />
+    <PageHeader eyebrow="Care schedule" title={heading} description={user.role === 'patient' ? 'Track appointment requests, manage upcoming visits, and view your care history.' : 'Review appointment requests, check in patients, and keep schedules up to date.'} />
     {error && <div role="alert" className="mb-5 rounded-xl border border-rose-100 bg-rose-50 p-4 text-sm text-rose-700">{error}</div>}
     {loading ? <div className="card py-12 text-center text-sm text-muted">Loading appointments…</div> : appointments.length ? <div className="space-y-4">
       {appointments.map(item => {
@@ -59,13 +59,30 @@ export default function AppointmentsPage() {
         const canCancel = user.role === 'patient' && ['Pending', 'Confirmed'].includes(item.status);
         const canRespond = user.role === 'doctor' && item.status === 'Pending';
         const canComplete = user.role === 'doctor' && item.status === 'Confirmed';
-        const canAdminEdit = user.role === 'admin' && !['Cancelled', 'Rejected'].includes(item.status);
+        const canCheckIn = ['receptionist', 'admin'].includes(user.role) && ['Pending', 'Confirmed'].includes(item.status) && !item.checkedInAt;
+        const canAdminEdit = ['admin', 'receptionist'].includes(user.role) && !['Cancelled', 'Rejected', 'Completed'].includes(item.status);
         return <article key={item._id} className="card">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-start">
-            <div className="flex gap-4"><div className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold ${user.role === 'patient' ? 'bg-blue-soft text-blue-700' : 'bg-teal/10 text-teal-dark'}`}>{counterpart?.name?.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase() || 'CC'}</div><div><div className="flex flex-wrap items-center gap-2"><h2 className="font-bold text-ink">{counterpart?.name || 'CareConnect user'}</h2><span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${statusClass[item.status]}`}>{item.status}</span></div><p className="mt-1 text-sm text-muted">{user.role === 'patient' ? item.doctor?.specialization : item.patient?.email || 'Patient'} · {item.type === 'online' ? 'Online consultation' : 'In-person visit'}</p><p className="mt-3 text-sm font-semibold text-slate-700">◷ &nbsp;{appointmentDate(item.date, item.time)}</p><p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{item.reason}</p></div></div>
+            <div className="flex gap-4">
+              <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold ${user.role === 'patient' ? 'bg-blue-soft text-blue-700' : 'bg-teal/10 text-teal-dark'}`}>
+                {counterpart?.name?.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase() || 'CC'}
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="font-bold text-ink">{counterpart?.name || 'CareConnect user'}</h2>
+                  <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${statusClass[item.status]}`}>{item.status}</span>
+                  {item.checkedInAt && <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700">Checked in</span>}
+                  {item.fee > 0 && <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${item.paymentStatus === 'Paid' ? 'bg-teal/10 text-teal-dark' : 'bg-slate-100 text-slate-600'}`}>{item.paymentStatus} (${item.fee})</span>}
+                </div>
+                <p className="mt-1 text-sm text-muted">{user.role === 'patient' ? item.doctor?.specialization : `${item.patient?.patientId || ''} ${item.patient?.email || 'Patient'}`} · {item.type === 'online' ? 'Online consultation' : 'In-person visit'}</p>
+                <p className="mt-3 text-sm font-semibold text-slate-700">◷ &nbsp;{appointmentDate(item.date, item.time)}</p>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{item.reason}</p>
+              </div>
+            </div>
             <div className="flex flex-wrap gap-2 md:justify-end">
               {canRespond && <><button disabled={busy === item._id} onClick={() => update(item._id, { status: 'Confirmed' })} className="btn-primary px-3 py-2 text-xs">Confirm</button><button disabled={busy === item._id} onClick={() => update(item._id, { status: 'Rejected' })} className="btn-secondary px-3 py-2 text-xs">Decline</button></>}
               {canComplete && <button disabled={busy === item._id} onClick={() => update(item._id, { status: 'Completed' })} className="btn-primary px-3 py-2 text-xs">Mark complete</button>}
+              {canCheckIn && <button disabled={busy === item._id} onClick={() => update(item._id, { checkedIn: true })} className="btn-primary px-3 py-2 text-xs">Check in</button>}
               {canCancel && <button disabled={busy === item._id} onClick={() => update(item._id, { status: 'Cancelled' })} className="btn-secondary px-3 py-2 text-xs">Cancel</button>}
               {user.role === 'patient' && ['Pending', 'Confirmed'].includes(item.status) && <button onClick={() => { setReschedule(reschedule === item._id ? '' : item._id); setNewDate(item.date); setNewTime(item.time); }} className="btn-secondary px-3 py-2 text-xs">Reschedule</button>}
               {canAdminEdit && <button disabled={busy === item._id} onClick={() => update(item._id, { status: 'Cancelled' })} className="btn-secondary px-3 py-2 text-xs">Cancel booking</button>}

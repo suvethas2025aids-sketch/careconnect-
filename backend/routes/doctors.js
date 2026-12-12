@@ -7,7 +7,9 @@ const router = Router();
 router.get('/', listDoctors);
 router.get('/specializations', async (req, res, next) => {
   try {
-    const specializations = await User.distinct('specialization', { role: 'doctor', approved: true, active: true, specialization: { $ne: '' } });
+    const specializations = await User.distinct('specialization', {
+      role: 'doctor', approved: true, active: true, specialization: { $ne: '' }
+    });
     res.json({ specializations: specializations.sort() });
   } catch (error) { next(error); }
 });

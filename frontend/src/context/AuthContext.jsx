@@ -9,17 +9,10 @@ export function AuthProvider({ children }) {
   const [notice, setNotice] = useState(null);
 
   useEffect(() => {
-    const token = localStorage.getItem('careconnect-token');
-    if (!token) {
-      setLoading(false);
-      return;
-    }
+    localStorage.removeItem('careconnect-token');
     api.get('/auth/profile')
       .then(({ data }) => setUser(data.user))
-      .catch(() => {
-        localStorage.removeItem('careconnect-token');
-        setUser(null);
-      })
+      .catch(() => setUser(null))
       .finally(() => setLoading(false));
   }, []);
 
@@ -30,13 +23,11 @@ export function AuthProvider({ children }) {
     setNotice,
     async signIn(credentials) {
       const { data } = await api.post('/auth/login', credentials);
-      localStorage.setItem('careconnect-token', data.token);
       setUser(data.user);
       return data;
     },
     async signUp(details) {
       const { data } = await api.post('/auth/register', details);
-      localStorage.setItem('careconnect-token', data.token);
       setUser(data.user);
       return data;
     },
@@ -45,8 +36,12 @@ export function AuthProvider({ children }) {
       setUser(data.user);
       return data.user;
     },
-    signOut() {
-      localStorage.removeItem('careconnect-token');
+    async signOut() {
+      try {
+        await api.post('/auth/logout');
+      } catch {
+        // Clear local state regardless of network status
+      }
       setUser(null);
     }
   }), [user, loading, notice]);

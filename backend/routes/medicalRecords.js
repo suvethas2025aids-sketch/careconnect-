@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import multer from 'multer';
 import { Router } from 'express';
 import { authenticate, allowRoles } from '../middleware/auth.js';
-import { createRecord, downloadDocument, listRecords } from '../controllers/recordController.js';
+import { createRecord, downloadDocument, listRecords, updatePrescriptions } from '../controllers/recordController.js';
 
 const uploadDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../uploads');
 const storage = multer.diskStorage({
@@ -34,5 +34,6 @@ const router = Router();
 router.use(authenticate);
 router.get('/', allowRoles('doctor', 'patient'), listRecords);
 router.post('/', allowRoles('doctor'), upload.single('document'), createRecord);
+router.patch('/:id/prescriptions', allowRoles('doctor'), updatePrescriptions);
 router.get('/:id/document', allowRoles('doctor', 'patient'), downloadDocument);
 export default router;
