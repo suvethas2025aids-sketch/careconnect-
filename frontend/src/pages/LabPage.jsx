@@ -86,7 +86,7 @@ export default function LabPage() {
           <label><span className="label">Test name</span><input required className="field" value={orderForm.testName} onChange={e => setOrderForm({ ...orderForm, testName: e.target.value })} placeholder="Complete Blood Count (CBC)" /></label>
           <label><span className="label">Category</span><input className="field" value={orderForm.category} onChange={e => setOrderForm({ ...orderForm, category: e.target.value })} /></label>
           <label><span className="label">Priority</span><select className="field" value={orderForm.priority} onChange={e => setOrderForm({ ...orderForm, priority: e.target.value })}><option>Routine</option><option>Urgent</option><option>STAT</option></select></label>
-          <div className="sm:col-span-2 lg:col-span-4"><button className="btn-primary">Order lab test</button></div>
+          <div className="sm:col-span-2 lg:col-span-4"><button type="submit" className="btn-primary">Order lab test</button></div>
         </form>
       )}
 
@@ -119,7 +119,7 @@ export default function LabPage() {
             <div className="flex items-center justify-between"><h2 className="font-bold">Publish results: {resultModal.testName}</h2><button type="button" onClick={() => setResultModal(null)} className="text-xl text-slate-400">×</button></div>
             <label className="block"><span className="label">Result summary</span><textarea required rows="4" className="field" value={resultSummary} onChange={e => setResultSummary(e.target.value)} placeholder="Enter verified diagnostic findings…" /></label>
             <label className="block"><span className="label">Attach lab report (optional · PDF, JPEG, PNG · max 5 MB)</span><input type="file" accept=".pdf,.jpg,.jpeg,.png" className="field" onChange={e => setReportFile(e.target.files?.[0] || null)} /></label>
-            <button className="btn-primary w-full">Publish & notify patient and doctor</button>
+            <button type="submit" className="btn-primary w-full">Publish & notify patient and doctor</button>
           </form>
         </div>
       )}

@@ -105,7 +105,7 @@ export default function BillingPage() {
           <label><span className="label">Description</span><input required className="field" value={newInvoice.description} onChange={e => setNewInvoice({ ...newInvoice, description: e.target.value })} placeholder="Consultation / Lab fee" /></label>
           <label><span className="label">Category</span><select className="field" value={newInvoice.category} onChange={e => setNewInvoice({ ...newInvoice, category: e.target.value })}><option>Consultation</option><option>Pharmacy</option><option>Laboratory</option><option>Procedure</option><option>Other</option></select></label>
           <label><span className="label">Amount ($)</span><input type="number" min="0" step="0.01" required className="field" value={newInvoice.amount} onChange={e => setNewInvoice({ ...newInvoice, amount: e.target.value })} /></label>
-          <div className="sm:col-span-2 lg:col-span-4"><button className="btn-primary">Generate invoice</button></div>
+          <div className="sm:col-span-2 lg:col-span-4"><button type="submit" className="btn-primary">Generate invoice</button></div>
         </form>
       )}
 
@@ -138,7 +138,7 @@ export default function BillingPage() {
             <p className="text-sm text-muted">Amount due: <strong className="text-ink">${Number(payModal.totalAmount).toFixed(2)}</strong>. CareConnect never stores raw card numbers or CVVs.</p>
             <label className="block"><span className="label">Payment method</span><select className="field" value={paymentMethod} onChange={e => setPaymentMethod(e.target.value)}><option value="sandbox_card">Sandbox Card</option><option value="sandbox_upi">Sandbox UPI / Instant</option><option value="insurance">Insurance Claim</option><option value="cash">Cash (Front Desk)</option></select></label>
             {paymentMethod === 'sandbox_card' && <label className="block"><span className="label">Card last 4 digits (demo reference only)</span><input maxLength="4" pattern="\d{4}" required className="field font-mono" value={cardLast4} onChange={e => setCardLast4(e.target.value)} /></label>}
-            <button className="btn-primary w-full">Confirm sandbox payment</button>
+            <button type="submit" className="btn-primary w-full">Confirm sandbox payment</button>
           </form>
         </div>
       )}
@@ -149,7 +149,7 @@ export default function BillingPage() {
             <div className="flex items-center justify-between"><h2 className="font-bold">Process Refund · {refundModal.invoiceNumber}</h2><button type="button" onClick={() => setRefundModal(null)} className="text-xl text-slate-400">×</button></div>
             <label className="block"><span className="label">Refund amount ($)</span><input type="number" step="0.01" min="0.01" required className="field" value={refundForm.amount} onChange={e => setRefundForm({ ...refundForm, amount: e.target.value })} /></label>
             <label className="block"><span className="label">Reason</span><input required className="field" value={refundForm.reason} onChange={e => setRefundForm({ ...refundForm, reason: e.target.value })} /></label>
-            <button className="btn-primary w-full">Process refund</button>
+            <button type="submit" className="btn-primary w-full">Process refund</button>
           </form>
         </div>
       )}

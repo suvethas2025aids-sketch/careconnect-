@@ -296,7 +296,14 @@ export async function listDepartments(req, res, next) {
 
 export async function createDepartment(req, res, next) {
   try {
-    const department = await Department.create(req.body);
+    const department = await Department.create({
+      name: req.body.name,
+      code: req.body.code,
+      description: req.body.description,
+      headDoctor: req.body.headDoctor,
+      phone: req.body.phone,
+      active: req.body.active
+    });
     await recordAudit({ req, action: 'admin.create_department', resource: 'Department', resourceId: department._id });
     res.status(201).json({ department, message: 'Department created' });
   } catch (error) {
@@ -306,7 +313,11 @@ export async function createDepartment(req, res, next) {
 
 export async function updateDepartment(req, res, next) {
   try {
-    const department = await Department.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+    const updates = {};
+    for (const field of ['name', 'code', 'description', 'headDoctor', 'phone', 'active']) {
+      if (req.body[field] !== undefined) updates[field] = req.body[field];
+    }
+    const department = await Department.findByIdAndUpdate(req.params.id, updates, { new: true, runValidators: true });
     if (!department) throw httpError(404, 'Department not found');
     await recordAudit({ req, action: 'admin.update_department', resource: 'Department', resourceId: department._id });
     res.json({ department, message: 'Department updated' });

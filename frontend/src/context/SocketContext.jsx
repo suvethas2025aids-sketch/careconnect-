@@ -33,7 +33,7 @@ export function SocketProvider({ children }) {
       return undefined;
     }
 
-    refreshNotifications();
+    void refreshNotifications();
     const client = io(getSocketUrl(), {
       withCredentials: true,
       transports: ['websocket', 'polling']

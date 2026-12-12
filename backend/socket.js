@@ -24,7 +24,8 @@ export function initSocket(httpServer, allowedOrigins) {
   ioInstance = new Server(httpServer, {
     cors: {
       origin(origin, callback) {
-        const normalized = origin?.replace(/\/+$/, '');
+        let normalized = origin || '';
+        while (normalized.endsWith('/')) normalized = normalized.slice(0, -1);
         const localDev = process.env.NODE_ENV !== 'production' &&
           /^http:\/\/(localhost|127\.0\.0\.1):(5173|5174|5175|5176|5177|5178|5179)$/.test(normalized || '');
         if (!normalized || allowedOrigins.includes(normalized) || localDev) {

@@ -81,7 +81,7 @@ export default function PharmacyPage() {
           <label><span className="label">Low-stock alert at</span><input type="number" min="0" className="field" value={medForm.lowStockThreshold} onChange={e => setMedForm({ ...medForm, lowStockThreshold: e.target.value })} /></label>
           <label><span className="label">Unit price ($)</span><input type="number" min="0" step="0.01" required className="field" value={medForm.unitPrice} onChange={e => setMedForm({ ...medForm, unitPrice: e.target.value })} /></label>
           <label><span className="label">Expiry date</span><input type="date" required className="field" value={medForm.expiryDate} onChange={e => setMedForm({ ...medForm, expiryDate: e.target.value })} /></label>
-          <div className="sm:col-span-2 lg:col-span-4"><button className="btn-primary">Save medicine</button></div>
+          <div className="sm:col-span-2 lg:col-span-4"><button type="submit" className="btn-primary">Save medicine</button></div>
         </form>
       )}
 
@@ -125,7 +125,7 @@ export default function PharmacyPage() {
               <label><span className="label">Dosage</span><input className="field" value={dispenseForm.dosage} onChange={e => setDispenseForm({ ...dispenseForm, dosage: e.target.value })} placeholder="1 tab BID" /></label>
             </div>
             <label className="block"><span className="label">Notes</span><input className="field" value={dispenseForm.notes} onChange={e => setDispenseForm({ ...dispenseForm, notes: e.target.value })} /></label>
-            <button className="btn-primary w-full">Dispense & deduct stock</button>
+            <button type="submit" className="btn-primary w-full">Dispense & deduct stock</button>
           </form>
 
           <h3 className="mt-6 border-t border-slate-100 pt-4 text-sm font-bold">Recent dispenses</h3>

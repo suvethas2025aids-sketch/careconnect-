@@ -313,7 +313,7 @@ export default function ConsultationsPage() {
             {room.consultation.status === 'Confirmed' && (
               <form onSubmit={sendChat} className="flex gap-2 border-t border-slate-200 bg-white p-2.5 rounded-b-2xl">
                 <input className="field py-2 text-xs" value={chatText} onChange={e => setChatText(e.target.value)} placeholder="Type a secure message…" maxLength="2000" />
-                <button className="btn-primary px-3 py-2 text-xs">Send</button>
+                <button type="submit" className="btn-primary px-3 py-2 text-xs">Send</button>
               </form>
             )}
           </div>

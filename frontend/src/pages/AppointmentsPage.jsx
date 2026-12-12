@@ -35,7 +35,7 @@ export default function AppointmentsPage() {
     finally { setLoading(false); }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {   void load(); }, [load]);
 
   async function update(id, changes, successMessage) {
     setBusy(id);
@@ -91,7 +91,7 @@ export default function AppointmentsPage() {
           {reschedule === item._id && <form onSubmit={event => { event.preventDefault(); update(item._id, { date: newDate, time: newTime }); }} className="mt-5 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-[1fr_1fr_auto]">
             <label><span className="label">New date</span><input type="date" min={new Date().toISOString().slice(0, 10)} className="field" required value={newDate} onChange={event => setNewDate(event.target.value)} /></label>
             <label><span className="label">New time</span><input type="time" className="field" required value={newTime} onChange={event => setNewTime(event.target.value)} /></label>
-            <button disabled={busy === item._id} className="btn-primary self-end">{busy === item._id ? 'Saving…' : 'Request new time'}</button>
+            <button type="submit" disabled={busy === item._id} className="btn-primary self-end">{busy === item._id ? 'Saving…' : 'Request new time'}</button>
             <p className="text-xs text-muted sm:col-span-3">The new time must be offered by the doctor. Changing the time sends the appointment back for confirmation.</p>
           </form>}
         </article>;

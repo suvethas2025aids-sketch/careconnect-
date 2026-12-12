@@ -61,7 +61,7 @@ export async function authenticate(req, res, next) {
     }
 
     if (!user.lastActivityAt || Date.now() - new Date(user.lastActivityAt).getTime() > 60 * 1000) {
-      User.updateOne({ _id: user._id }, { lastActivityAt: new Date() }).catch(() => {});
+      void User.updateOne({ _id: user._id }, { lastActivityAt: new Date() }).catch(() => {});
     }
 
     req.user = user;

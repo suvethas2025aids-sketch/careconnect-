@@ -45,7 +45,8 @@ async function queryTenantPinecone(patientId, queryText) {
   const host = process.env.PINECONE_INDEX_HOST;
   if (!apiKey || !host) return [];
   try {
-    const cleanHost = host.replace(/^https?:\/\//, '').replace(/\/+$/, '');
+    let cleanHost = host.startsWith('http://') ? host.slice(7) : host.startsWith('https://') ? host.slice(8) : host;
+    while (cleanHost.endsWith('/')) cleanHost = cleanHost.slice(0, -1);
     const res = await fetch(`https://${cleanHost}/query`, {
       method: 'POST',
       headers: {

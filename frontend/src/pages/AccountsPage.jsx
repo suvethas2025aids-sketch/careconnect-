@@ -138,7 +138,7 @@ export default function AccountsPage() {
           <label><span className="label">Consultation fee ($)</span><input className="field" type="number" min="0" value={staff.consultationFee} onChange={e => setStaff({ ...staff, consultationFee: e.target.value })} /></label>
         </>}
       </div>
-      <button disabled={saving} className="btn-primary mt-4">{saving ? 'Creating…' : 'Create account'}</button>
+      <button type="submit" disabled={saving} className="btn-primary mt-4">{saving ? 'Creating…' : 'Create account'}</button>
     </form>}
 
     {editing && <div className="card mb-6">
@@ -157,9 +157,16 @@ export default function AccountsPage() {
             <label className="sm:col-span-2"><span className="label">Professional bio</span><textarea rows="2" maxLength="1000" className="field resize-y" value={editing.bio} onChange={e => setEditing({ ...editing, bio: e.target.value })} /></label>
           </>}
         </div>
-        <button className="btn-primary mt-4">Save account changes</button>
+        <button type="submit" className="btn-primary mt-4">Save account changes</button>
       </form>
-      {editing.role === 'doctor' && <form onSubmit={saveAvailability} className="mt-6 border-t border-slate-100 pt-5"><h3 className="font-bold">Manage doctor availability</h3><div className="mt-3 grid gap-3 sm:grid-cols-[1fr_2fr_auto]"><label><span className="label">Date</span><input className="field" type="date" min={new Date().toISOString().slice(0, 10)} required value={availability.date} onChange={e => setAvailability({ ...availability, date: e.target.value })} /></label><label><span className="label">Times (24-hour, comma separated)</span><input className="field" placeholder="09:00, 10:30, 14:00" value={availability.slots} onChange={e => setAvailability({ ...availability, slots: e.target.value })} /></label><button className="btn-secondary self-end">Save availability</button></div></form>}
+      {editing.role === 'doctor' && <form onSubmit={saveAvailability} className="mt-6 border-t border-slate-100 pt-5">
+        <h3 className="font-bold">Manage doctor availability</h3>
+        <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_2fr_auto]">
+          <label><span className="label">Date</span><input className="field" type="date" min={new Date().toISOString().slice(0, 10)} required value={availability.date} onChange={e => setAvailability({ ...availability, date: e.target.value })} /></label>
+          <label><span className="label">Times (24-hour, comma separated)</span><input className="field" placeholder="09:00, 10:30, 14:00" value={availability.slots} onChange={e => setAvailability({ ...availability, slots: e.target.value })} /></label>
+          <button type="submit" className="btn-secondary self-end">Save availability</button>
+        </div>
+      </form>}
     </div>}
 
     <section className="card p-0">

@@ -151,7 +151,7 @@ export default function ProfilePage() {
 
           <label className="sm:col-span-2"><span className="label">{user.role === 'doctor' ? 'Professional bio' : 'About you'}</span><textarea rows="3" maxLength="1000" className="field resize-y" value={form.bio} onChange={e => setForm({ ...form, bio: e.target.value })} /></label>
         </div>
-        <button disabled={saving} className="btn-primary mt-6">{saving ? 'Saving…' : 'Save profile changes'}</button>
+        <button type="submit" disabled={saving} className="btn-primary mt-6">{saving ? 'Saving…' : 'Save profile changes'}</button>
       </form>
 
       <form onSubmit={submitPassword} className="card">
@@ -161,7 +161,7 @@ export default function ProfilePage() {
           <label><span className="label">Current password</span><input type="password" required className="field" value={passwords.currentPassword} onChange={e => setPasswords({ ...passwords, currentPassword: e.target.value })} /></label>
           <label><span className="label">New password (8+ characters)</span><input type="password" minLength="8" required className="field" value={passwords.newPassword} onChange={e => setPasswords({ ...passwords, newPassword: e.target.value })} /></label>
         </div>
-        <button disabled={changingPw} className="btn-secondary mt-4">{changingPw ? 'Updating…' : 'Update password'}</button>
+        <button type="submit" disabled={changingPw} className="btn-secondary mt-4">{changingPw ? 'Updating…' : 'Update password'}</button>
       </form>
     </div>
   );

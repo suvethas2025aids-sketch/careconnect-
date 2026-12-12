@@ -24,8 +24,5 @@ export function errorHandler(error, req, res, next) {
   const message = status >= 500
     ? 'An unexpected server error occurred'
     : error.message;
-  res.status(status).json({
-    message,
-    ...(process.env.NODE_ENV === 'development' && status < 500 ? {} : {})
-  });
+  res.status(status).json({ message });
 }

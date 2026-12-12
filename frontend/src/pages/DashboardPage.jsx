@@ -53,7 +53,7 @@ export default function DashboardPage() {
         if (active) setError(getErrorMessage(requestError));
       }
     }
-    load();
+    void load();
     return () => { active = false; };
   }, [user.role, user.approved]);
 
@@ -170,7 +170,7 @@ function DoctorOverview({ appointments, patients, pending, setNotice }) {
       <section className="card"><div className="mb-4 flex items-center justify-between"><div><h2 className="font-bold">Upcoming appointments</h2><p className="mt-1 text-xs text-muted">Stay on top of your patient schedule</p></div><Link to="/appointments" className="text-xs font-semibold text-teal-dark hover:underline">Manage schedule →</Link></div>
         {upcoming.length ? upcoming.slice(0, 6).map(item => <div key={item._id} className="flex items-center justify-between gap-3 border-t border-slate-100 py-3"><div><p className="text-sm font-semibold">{item.patient?.name || 'Patient'}</p><p className="mt-1 text-xs text-muted">{dateLabel(item.date, item.time)} · {item.type === 'online' ? 'Online' : 'In person'}</p></div><Status value={item.status} /></div>) : <EmptyState text="Your upcoming schedule is clear." />}</section>
       <div className="space-y-5">
-        <section className="card"><h2 className="font-bold">Set availability</h2><p className="mt-1 text-xs leading-5 text-muted">Offer appointment times on a date (24-hour HH:MM, comma separated).</p><form onSubmit={saveAvailability} className="mt-4 space-y-3"><label className="block"><span className="label">Date</span><input type="date" min={today} required value={date} onChange={event => setDate(event.target.value)} className="field" /></label><label className="block"><span className="label">Available times</span><input className="field" placeholder="09:00, 10:30, 14:00" value={slots} onChange={event => setSlots(event.target.value)} /></label><button disabled={saving} className="btn-primary w-full">{saving ? 'Saving…' : 'Save availability'}</button></form></section>
+        <section className="card"><h2 className="font-bold">Set availability</h2><p className="mt-1 text-xs leading-5 text-muted">Offer appointment times on a date (24-hour HH:MM, comma separated).</p><form onSubmit={saveAvailability} className="mt-4 space-y-3"><label className="block"><span className="label">Date</span><input type="date" min={today} required value={date} onChange={event => setDate(event.target.value)} className="field" /></label><label className="block"><span className="label">Available times</span><input className="field" placeholder="09:00, 10:30, 14:00" value={slots} onChange={event => setSlots(event.target.value)} /></label><button type="submit" disabled={saving} className="btn-primary w-full">{saving ? 'Saving…' : 'Save availability'}</button></form></section>
         <section className="card"><div className="flex justify-between"><h2 className="font-bold">Your patients</h2><Link to="/records" className="text-xs font-semibold text-teal-dark">Records</Link></div>{patients.length ? patients.slice(0, 4).map(patient => <p key={patient._id} className="mt-3 border-t border-slate-100 pt-3 text-sm font-medium">{patient.name} {patient.patientId ? <span className="text-xs text-muted">({patient.patientId})</span> : ''}</p>) : <p className="mt-3 text-sm text-muted">Patients with appointments will appear here.</p>}</section>
       </div>
     </div>

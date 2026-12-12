@@ -71,7 +71,7 @@ export default function AdminOpsPage() {
             <input required className="field" placeholder="Department name" value={deptForm.name} onChange={e => setDeptForm({ ...deptForm, name: e.target.value })} />
             <input required className="field" placeholder="Code (e.g. NEURO)" value={deptForm.code} onChange={e => setDeptForm({ ...deptForm, code: e.target.value })} />
             <input className="field sm:col-span-2" placeholder="Description" value={deptForm.description} onChange={e => setDeptForm({ ...deptForm, description: e.target.value })} />
-            <button className="btn-primary sm:col-span-2">Add department</button>
+            <button type="submit" className="btn-primary sm:col-span-2">Add department</button>
           </form>
           <div className="mt-4 space-y-2">
             {departments.map(d => (
@@ -91,7 +91,7 @@ export default function AdminOpsPage() {
             <label className="block"><span className="label">Contact phone</span><input className="field" value={settings.contactPhone || ''} onChange={e => setSettings({ ...settings, contactPhone: e.target.value })} /></label>
             <label className="block"><span className="label">Address</span><input className="field" value={settings.address || ''} onChange={e => setSettings({ ...settings, address: e.target.value })} /></label>
             <label className="block"><span className="label">Session timeout (minutes)</span><input type="number" min="5" max="1440" className="field" value={settings.sessionTimeoutMinutes || 60} onChange={e => setSettings({ ...settings, sessionTimeoutMinutes: e.target.value })} /></label>
-            <button className="btn-primary">Save settings</button>
+            <button type="submit" className="btn-primary">Save settings</button>
           </form>
         </section>
       </div>

@@ -123,7 +123,7 @@ export default function RecordsPage() {
           </div>
         </div>
         <label className="md:col-span-2"><span className="label">Attach medical document (optional · PDF, JPEG, PNG · max 5 MB)</span><input key={fileKey} type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" className="field file:mr-3 file:border-0 file:bg-transparent file:text-xs file:font-semibold" onChange={e => setFile(e.target.files?.[0] || null)} /></label>
-        <button disabled={saving || !patients.length} className="btn-primary md:col-span-2 md:justify-self-start">{saving ? 'Saving record…' : 'Save medical record'}</button>
+        <button type="submit" disabled={saving || !patients.length} className="btn-primary md:col-span-2 md:justify-self-start">{saving ? 'Saving record…' : 'Save medical record'}</button>
       </form>
     </section>}
 

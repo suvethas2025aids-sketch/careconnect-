@@ -36,7 +36,7 @@ export default function DoctorsPage() {
     } finally { setLoading(false); }
   }
 
-  useEffect(() => { loadDoctors(); }, [search, specialization]);
+  useEffect(() => { void loadDoctors(); }, [search, specialization]);
 
   const availableSlots = useMemo(() => {
     const now = Date.now();

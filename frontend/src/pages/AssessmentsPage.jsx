@@ -195,7 +195,7 @@ export default function AssessmentsPage() {
                       </fieldset>
                     );
                   })}
-                  <button disabled={busy} className="btn-primary">{busy ? 'Evaluating…' : attemptFeedback ? 'Retake & re-evaluate' : 'Submit assessment'}</button>
+                  <button type="submit" disabled={busy} className="btn-primary">{busy ? 'Evaluating…' : attemptFeedback ? 'Retake & re-evaluate' : 'Submit assessment'}</button>
                 </form>
               ) : (
                 <div className="grid min-h-72 place-items-center text-center text-sm text-muted">
@@ -238,7 +238,7 @@ export default function AssessmentsPage() {
                   </label>)}
                 </div>
               </fieldset>)}
-              <button disabled={busy || !questions.length} className="btn-primary">{busy ? 'Saving…' : 'Submit check-in'}</button>
+              <button type="submit" disabled={busy || !questions.length} className="btn-primary">{busy ? 'Saving…' : 'Submit check-in'}</button>
             </form>
             {result && <div className="mt-5 rounded-xl border border-teal/20 bg-teal/5 p-4"><p className="font-bold text-teal-dark">{result.assessment.status}</p><p className="mt-1 text-sm text-slate-600">{result.guidance}</p></div>}
           </section>
@@ -255,7 +255,7 @@ export default function AssessmentsPage() {
           <p className="mt-1 text-xs leading-5 text-muted">Ask about hospital services, doctors, your appointments, or summaries of your own records. Protected by tenant isolation & prompt-injection guards. Never diagnoses or prescribes.</p>
           <form onSubmit={askAI} className="mt-4">
             <textarea className="field resize-y" rows="4" maxLength="1500" value={aiMessage} onChange={e => setAiMessage(e.target.value)} placeholder="Example: Summarize my upcoming appointments or explain hospital cardiology services." />
-            <button disabled={busy || !aiMessage.trim()} className="btn-primary mt-3">{busy ? 'Thinking…' : 'Ask CareConnect AI'}</button>
+            <button type="submit" disabled={busy || !aiMessage.trim()} className="btn-primary mt-3">{busy ? 'Thinking…' : 'Ask CareConnect AI'}</button>
           </form>
           {aiResponse && <div className="mt-4 whitespace-pre-wrap rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-700">{aiResponse}</div>}
         </section>

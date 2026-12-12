@@ -143,7 +143,7 @@ export default function AuthPage({ mode }) {
                     )}
                   </>
                 )}
-                <button disabled={busy} className="btn-primary mt-2 w-full py-3">{busy ? 'Please wait…' : isRegister ? 'Create account' : 'Sign in'} <span aria-hidden="true">→</span></button>
+                <button type="submit" disabled={busy} className="btn-primary mt-2 w-full py-3">{busy ? 'Please wait…' : isRegister ? 'Create account' : 'Sign in'} <span aria-hidden="true">→</span></button>
               </form>
               {!isRegister && (
                 <div className="mt-4 text-right">
@@ -165,7 +165,7 @@ export default function AuthPage({ mode }) {
               {error && <div role="alert" className="mb-4 rounded-xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</div>}
               <form onSubmit={submitForgot} className="space-y-4">
                 <label className="block"><span className="label">Email address</span><input type="email" required className="field" value={resetForm.email} onChange={e => setResetForm({ ...resetForm, email: e.target.value })} /></label>
-                <button disabled={busy} className="btn-primary w-full">{busy ? 'Sending…' : 'Request reset'}</button>
+                <button type="submit" disabled={busy} className="btn-primary w-full">{busy ? 'Sending…' : 'Request reset'}</button>
                 <button type="button" onClick={() => setView('reset')} className="btn-secondary w-full">I already have a reset token</button>
                 <button type="button" onClick={() => setView('auth')} className="block w-full text-center text-xs font-semibold text-muted hover:text-ink">← Back to sign in</button>
               </form>
@@ -181,7 +181,7 @@ export default function AuthPage({ mode }) {
               <form onSubmit={submitReset} className="space-y-4">
                 <label className="block"><span className="label">Reset token</span><input required className="field font-mono text-xs" value={resetForm.token} onChange={e => setResetForm({ ...resetForm, token: e.target.value })} /></label>
                 <label className="block"><span className="label">New password (8+ characters)</span><input type="password" minLength="8" required className="field" value={resetForm.password} onChange={e => setResetForm({ ...resetForm, password: e.target.value })} /></label>
-                <button disabled={busy} className="btn-primary w-full">{busy ? 'Updating…' : 'Reset password'}</button>
+                <button type="submit" disabled={busy} className="btn-primary w-full">{busy ? 'Updating…' : 'Reset password'}</button>
                 <button type="button" onClick={() => setView('auth')} className="block w-full text-center text-xs font-semibold text-muted hover:text-ink">← Back to sign in</button>
               </form>
             </>

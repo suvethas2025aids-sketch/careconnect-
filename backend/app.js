@@ -22,10 +22,16 @@ import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { apiLimiter } from './middleware/rateLimit.js';
 import { sanitizeRequest } from './middleware/sanitize.js';
 
+function removeTrailingSlashes(value) {
+  let normalized = value || '';
+  while (normalized.endsWith('/')) normalized = normalized.slice(0, -1);
+  return normalized;
+}
+
 export function getAllowedOrigins() {
   return (process.env.CLIENT_URL || 'http://localhost:5173')
     .split(',')
-    .map(origin => origin.trim().replace(/\/+$/, ''))
+    .map(origin => removeTrailingSlashes(origin.trim()))
     .filter(Boolean);
 }
 
@@ -43,7 +49,7 @@ export function createApp() {
   const allowedOrigins = getAllowedOrigins();
   app.use(cors({
     origin(origin, callback) {
-      const normalizedOrigin = origin?.replace(/\/+$/, '');
+      const normalizedOrigin = removeTrailingSlashes(origin);
       const localDevelopmentOrigin = process.env.NODE_ENV !== 'production' &&
         /^http:\/\/(localhost|127\.0\.0\.1):(5173|5174|5175|5176|5177|5178|5179)$/.test(normalizedOrigin || '');
       if (!normalizedOrigin || allowedOrigins.includes(normalizedOrigin) || localDevelopmentOrigin) {
