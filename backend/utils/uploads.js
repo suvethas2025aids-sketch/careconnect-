@@ -26,3 +26,16 @@ export function createDocumentUpload(uploadDirectory, label, allowedTypes) {
     }
   });
 }
+
+export async function validateDocumentSignature(file) {
+  if (!file) return true;
+  const signature = await fs.promises.readFile(file.path);
+  if (file.mimetype === 'application/pdf') {
+    return signature.subarray(0, 5).toString() === '%PDF-';
+  }
+  if (file.mimetype === 'image/png') {
+    return signature.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  }
+  return file.mimetype === 'image/jpeg' &&
+    signature[0] === 255 && signature[1] === 216 && signature[2] === 255;
+}

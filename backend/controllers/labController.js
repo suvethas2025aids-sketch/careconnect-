@@ -9,6 +9,7 @@ import User from '../models/User.js';
 import { httpError } from '../utils/httpError.js';
 import { notify } from '../utils/notify.js';
 import { recordAudit } from '../utils/auditLog.js';
+import { validateDocumentSignature } from '../utils/uploads.js';
 
 export const createLabTestSchema = z.object({
   patientId: z.string().refine(v => mongoose.isValidObjectId(v), 'Invalid patient'),
@@ -113,13 +114,9 @@ export async function submitLabResults(req, res, next) {
     }
 
     if (req.file) {
-      const signature = await fs.promises.readFile(req.file.path);
-      const validFile = req.file.mimetype === 'application/pdf'
-        ? signature.subarray(0, 5).toString() === '%PDF-'
-        : req.file.mimetype === 'image/png'
-          ? signature.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
-          : req.file.mimetype === 'image/jpeg' && signature[0] === 255 && signature[1] === 216 && signature[2] === 255;
-      if (!validFile) throw httpError(400, 'Uploaded report file content does not match accepted types');
+      if (!await validateDocumentSignature(req.file)) {
+        throw httpError(400, 'Uploaded report file content does not match accepted types');
+      }
       test.reportDocument = {
         filename: req.file.filename,
         originalName: req.file.originalname,

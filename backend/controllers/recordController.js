@@ -8,6 +8,7 @@ import { httpError } from '../utils/httpError.js';
 import { notify } from '../utils/notify.js';
 import { recordAudit } from '../utils/auditLog.js';
 import { buildPrescriptionPdf } from '../utils/pdfGenerator.js';
+import { validateDocumentSignature } from '../utils/uploads.js';
 
 export async function listRecords(req, res, next) {
   try {
@@ -47,13 +48,9 @@ export async function createRecord(req, res, next) {
       throw httpError(400, 'Patient, diagnosis, and valid record details are required');
     }
     if (req.file) {
-      const signature = await fs.promises.readFile(req.file.path);
-      const validFile = req.file.mimetype === 'application/pdf'
-        ? signature.subarray(0, 5).toString() === '%PDF-'
-        : req.file.mimetype === 'image/png'
-          ? signature.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
-          : req.file.mimetype === 'image/jpeg' && signature[0] === 255 && signature[1] === 216 && signature[2] === 255;
-      if (!validFile) throw httpError(400, 'The uploaded file content does not match an accepted document type');
+      if (!await validateDocumentSignature(req.file)) {
+        throw httpError(400, 'The uploaded file content does not match an accepted document type');
+      }
     }
     const appointment = appointmentId
       ? await Appointment.findOne({ _id: appointmentId, doctor: req.user._id, patient: patientId, status: { $in: ['Confirmed', 'Completed'] } }) // NOSONAR: request input is sanitized and validated before this MongoDB query
